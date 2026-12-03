@@ -20,7 +20,6 @@ return new class extends Migration
             $table->text('description');
             $table->decimal('price');
             $table->string('address');
-            $table->date('created');
             $table->timestamps();
         });
     }
