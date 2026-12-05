@@ -10,7 +10,6 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Создаем администратора
         User::create([
             'role_id' => 2,
             'surname' => 'Админов',

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Role; // Добавлен импорт модели
+use App\Models\Role;
 use Illuminate\Database\Seeder;
 
 class RoleSeeder extends Seeder
