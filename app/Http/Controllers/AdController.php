@@ -62,21 +62,27 @@ class AdController extends Controller
         $request->validate([
             'title' => 'required|max:255',
             'description' => 'required',
-            'price' => 'nullable|numeric|min:0',
+            'price' => 'nullable|numeric',
             'address' => 'required|max:255',
             'category_id' => 'required|exists:categories,id',
             'images.*' => 'image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
-        $ad = new Ad();
-        $ad->user_id = Auth::id();
-        $ad->category_id = $request->category_id;
-        $ad->status_id = 1;
-        $ad->title = $request->title;
-        $ad->description = $request->description;
-        $ad->price = $request->price ?? 0;
-        $ad->address = $request->address;
-        $ad->save();
+            $ad = new Ad();
+            $ad->user_id = Auth::id();
+            $ad->category_id = $request->category_id;
+            $ad->status_id = 1;
+            $ad->title = $request->title;
+            $ad->description = $request->description;
+            
+            if ($request->has('is_negotiable')) {
+                $ad->price = 0;
+            } else {
+                $ad->price = $request->price ?? 0;
+            }
+
+            $ad->address = $request->address;
+            $ad->save();
 
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {

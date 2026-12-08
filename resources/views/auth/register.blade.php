@@ -56,7 +56,7 @@
                     <input type="email" placeholder="your.mail@mail.ru" name="email" id="email" required value="{{ old('email') }}">
                 </div>
 
-                <button type="submit" class="btn-register">Создать пользователя</button>
+                <button type="submit" class="btn-register">Зарегестрироваться</button>
                 <div class="auth-links">
                     <a href="{{ route('login') }}">Уже есть аккаунт? Войти</a>
                 </div>

@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Http\Request\RegisterRequest;
-use App\Http\Request\LoginRequest;
+use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\LoginRequest;
 
 class AuthController extends Controller
 {
@@ -50,7 +50,7 @@ class AuthController extends Controller
                         return redirect()->route('admin.index');
                     }
                 
-                return redirect()->route('catalog.index');
+                return redirect()->route('ads.index');
             }
 
         return back()->withErrors([
