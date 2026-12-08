@@ -24,12 +24,12 @@
                 @csrf
 
                 <div class="form-group">
-                    <label for="title">Заголовок *</label>
+                    <label for="title">Заголовок</label>
                     <input type="text" name="title" id="title" placeholder="Введите тему объявления" value="{{ old('title') }}" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="category_id">Категория *</label>
+                    <label for="category_id">Категория</label>
                     <select name="category_id" id="category_id" required>
                         <option value="">-- Выберите категорию --</option>
                         @foreach($categories as $category)
@@ -54,12 +54,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="address">Адрес или город *</label>
+                    <label for="address">Адрес или город</label>
                     <input type="text" name="address" id="address" placeholder="Например: г. Москва, ул. Пушкина" value="{{ old('address') }}" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="description">Описание *</label>
+                    <label for="description">Описание</label>
                     <textarea name="description" id="description" rows="5" placeholder="Опишите товар подробнее..." required>{{ old('description') }}</textarea>
                 </div>
 

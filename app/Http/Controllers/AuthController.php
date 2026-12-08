@@ -47,7 +47,7 @@ class AuthController extends Controller
 
                 if(Auth::user()->role_id == 2)
                     {
-                        return redirect()->route('admin.index');
+                        return redirect()->route('admin.moderation.index');
                     }
                 
                 return redirect()->route('ads.index');
