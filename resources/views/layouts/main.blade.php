@@ -14,14 +14,15 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="/" class="logo">
-                <img src="{{ asset('images/logo.jpg') }} " alt="Доска объявлений" class="site-logo">
+                <img src="{{ asset('images/logo.png') }} " alt="Доска объявлений" class="site-logo">
                 <span class="site-name">Доска объявлений</span>
             </a>
             <nav class="main-nav">
                 @auth
                 <a href="{{ route('ads.index') }}">Главная</a> 
                 <a href="{{ route('my-ads.index') }}">Мои объявления</a>
-                <a href="{{ route('ads.create') }}">Новое объявление</a>
+                <a href="{{ route('ads.create') }}">Создать объявление</a>
+                <a href="{{ route('favorites.index') }}">Избранное</a>
                 @if(Auth::user()->role_id ==2)
                 <a href="{{ route('admin.moderation.index') }}">Панель администратора</a>
                 @endif

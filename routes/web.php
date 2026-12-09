@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdController;
 use App\Http\Controllers\Admin\ModerationController;
+use App\Http\Controllers\FavoriteController;
 
 
 Route::get('/', [AdController::class, 'index'])->name('ads.index');
@@ -31,6 +32,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/ads/{id}', [AdController::class, 'destroy'])->name('ads.destroy');
     
     Route::delete('/images/{id}', [AdController::class, 'deleteImage'])->name('ads.images.destroy');
+
+    Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::post('/favorites/{adId}', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
 });
 
 Route::get('/ads/{id}', [AdController::class, 'show'])->name('ads.show');

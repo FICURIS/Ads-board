@@ -43,9 +43,9 @@
                 <div class="form-group">
                     <label for="price">Цена</label>
                     
-                    <div style="margin-bottom: 10px;">
-                        <label style="font-weight: normal; cursor: pointer;">
-                            <input type="checkbox" name="is_negotiable" id="is_negotiable" value="1" {{ old('is_negotiable') ? 'checked' : '' }} style="width: auto; margin-right: 5px;">
+                    <div>
+                        <label>
+                            <input type="checkbox" name="is_negotiable" id="is_negotiable" value="1" {{ old('is_negotiable') ? 'checked' : '' }}>
                             Договорная (цена не указывается)
                         </label>
                     </div>

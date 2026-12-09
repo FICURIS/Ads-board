@@ -8,20 +8,34 @@
 <div class="main-container">
     <div class="main-block">
         
-        <!-- Ссылка назад -->
         <p><a href="{{ route('ads.index') }}">Вернуться ко всем объявлениям</a></p>
 
         <h1>{{ $ad->title }}</h1>
 
+        @auth
+            @php
+                $isFavorite = \App\Models\Favorite::where('user_id', Auth::id())->where('ad_id', $ad->id)->exists();
+            @endphp
+            <form action="{{ route('favorites.toggle', $ad->id) }}" method="POST">
+                @csrf
+                <button type="submit" class="btn-register">
+                    {{ $isFavorite ? 'Удалить из избранного' : 'Добавить в избранное' }}
+                </button>
+            </form>
+        @endauth
+
         <div class="ad-show-wrapper">
             <div class="ad-show-images">
                 @if($ad->images->count() > 0)
-                    <img src="{{ asset('storage/' . $ad->images->first()->file_path) }}" alt="Главное фото" width="400">
-                    
+                    <img id="main-image" src="{{ asset('storage/' . $ad->images->first()->file_path) }}" alt="Главное фото" class="main-photo">
+
                     @if($ad->images->count() > 1)
-                        <div>
-                            @foreach($ad->images->skip(1) as $image)
-                                <img src="{{ asset('storage/' . $image->file_path) }}" alt="Доп. фото" width="100" height="100">
+                        <div class="thumbnail-container">
+                            @foreach($ad->images as $image)
+                                <img src="{{ asset('storage/' . $image->file_path) }}" 
+                                    alt="Доп. фото" 
+                                    class="thumbnail" 
+                                    onclick="changeImage(this.src)">
                             @endforeach
                         </div>
                     @endif
@@ -60,4 +74,11 @@
 
     </div>
 </div>
+
+
+<script>
+    function changeImage(newSrc) {
+        document.getElementById('main-image').src = newSrc;
+    }
+</script>
 @endsection

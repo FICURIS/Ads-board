@@ -67,10 +67,10 @@
                     <label>Текущие фотографии (нажмите "Удалить", чтобы убрать)</label>
                     <div>
                         @foreach($ad->images as $image)
-                            <div style="display: inline-block; margin: 5px; text-align: center;">
+                            <div>
                                 <img src="{{ asset('storage/' . $image->file_path) }}" width="100" height="100" alt="Фото">
                                 <br>
-                                <form action="{{ route('ads.images.destroy', $image->id) }}" method="POST" style="display: inline;">
+                                <form action="{{ route('ads.images.destroy', $image->id) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit">Удалить фото</button>

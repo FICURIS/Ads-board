@@ -15,6 +15,8 @@ class CategorySeeder extends Seeder
             ['name' => 'Электроника', 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Работа', 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Услуги', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Личные вещи', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Животные', 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }
