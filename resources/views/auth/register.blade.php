@@ -16,7 +16,7 @@
 @endif
 
 <div class="main-container">
-    <div class="main-block">
+    <div class="main-block auth-wrapper">
         <div class="auth-card">
             <h1>Регистрация</h1>
             <form action="{{ route('register') }}" method="POST">

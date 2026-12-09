@@ -9,7 +9,6 @@
     <div class="main-block">
         
         <h1>Мои объявления</h1>
-        <p><a href="{{ route('ads.create') }}">Создать объявление</a></p>
 
         @if(session('success'))
             <div class="alert-success">
@@ -19,7 +18,6 @@
 
         @if($ads->isEmpty())
             <p>У вас пока нет объявлений.</p>
-            <p><a href="{{ route('ads.create') }}">Создать первое объявление</a></p>
         @else
             <table>
                 <thead>
@@ -62,13 +60,15 @@
                             </td>
 
                             <td>
-                                <a href="{{ route('ads.edit', $ad->id) }}">Редактировать</a>
-                                
-                                <form action="{{ route('ads.destroy', $ad->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Вы уверены, что хотите удалить объявление?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit">Удалить</button>
-                                </form>
+                                <div class="actions-wrap">
+                                    <a href="{{ route('ads.edit', $ad->id) }}" class="btn-edit">Редактировать</a>
+                                    
+                                    <form action="{{ route('ads.destroy', $ad->id) }}" method="POST" onsubmit="return confirm('Вы уверены, что хотите удалить объявление?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-delete">Удалить</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach

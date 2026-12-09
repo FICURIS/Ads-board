@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('ad_images', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('ad_id')->constrained('ads');
+            $table->foreignId('ad_id')->constrained('ads')->onDelete('cascade');
             $table->string('file_path');
             $table->timestamps();
         });

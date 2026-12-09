@@ -68,7 +68,7 @@
                     <input type="file" name="images[]" id="images" multiple accept="image/*">
                 </div>
 
-                <button type="submit" class="btn-register">Опубликовать</button>
+                <button type="submit" class="btn-submit">Опубликовать</button>
             </form>
         </div>
     </div>

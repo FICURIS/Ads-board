@@ -35,10 +35,8 @@
                 </select>
             </div>
 
-            <div>
-                <button type="submit">Применить</button>
-                <a href="{{ route('admin.moderation.index') }}">Сбросить</a>
-            </div>
+            <button type="submit" class="btn-search">Применить</button>
+            <a href="{{ route('admin.moderation.index') }}" class="btn-reset">Сбросить</a>
         </form>
 
         @if(session('success'))
@@ -53,14 +51,25 @@
             @foreach($ads as $ad)
                 <div class="moderation-card">
                     
-                    <div class="moderation-photos">
+                    <div class="moderation-photos" style="min-width: 300px; max-width: 300px;">
                         @if($ad->images->count() > 0)
-                            <img src="{{ asset('storage/' . $ad->images->first()->file_path) }}" alt="Главное фото" width="300">
+                            <!-- Главное фото (по умолчанию первое) -->
+                            <img src="{{ asset('storage/' . $ad->images->first()->file_path) }}" 
+                                 alt="Главное фото" 
+                                 id="mod-img-{{ $ad->id }}"
+                                 style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
                             
+                            <!-- Миниатюры (если фото больше одного) -->
                             @if($ad->images->count() > 1)
-                                <div>
-                                    @foreach($ad->images->skip(1) as $image)
-                                        <img src="{{ asset('storage/' . $image->file_path) }}" alt="Доп. фото" width="70" height="70">
+                                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                    @foreach($ad->images as $index => $image)
+                                        <!-- При клике вызываем функцию changeModImage -->
+                                        <img src="{{ asset('storage/' . $image->file_path) }}" 
+                                             alt="Доп. фото" 
+                                             style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid transparent; transition: border 0.2s;"
+                                             onclick="changeModImage(this, 'mod-img-{{ $ad->id }}')"
+                                             onmouseover="this.style.borderColor='var(--color-blue)'"
+                                             onmouseout="this.style.borderColor='transparent'">
                                     @endforeach
                                 </div>
                             @endif
@@ -117,4 +126,14 @@
         @endif
     </div>
 </div>
+
+<script>
+    // Функция для смены главной картинки в карточке модератора
+    function changeModImage(clickedImg, mainImgId) {
+        // Находим главную картинку по её ID
+        const mainImg = document.getElementById(mainImgId);
+        // Меняем её src на тот, по которому кликнули
+        mainImg.src = clickedImg.src;
+    }
+</script>
 @endsection

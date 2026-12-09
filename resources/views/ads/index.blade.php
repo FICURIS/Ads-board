@@ -9,7 +9,7 @@
     <div class="main-block">
         
         <form action="{{ route('ads.index') }}" method="GET" class="search-form">
-            <input type="text" name="search" placeholder="Поиск?" value="{{ request('search') }}">
+            <input type="text" name="search" placeholder="Поиск по объявлениям" value="{{ request('search') }}">
             <select name="category">
                 <option value="">Все категории</option>
                 @foreach($categories as $category)

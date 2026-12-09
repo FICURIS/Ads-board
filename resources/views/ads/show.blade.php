@@ -16,12 +16,14 @@
             @php
                 $isFavorite = \App\Models\Favorite::where('user_id', Auth::id())->where('ad_id', $ad->id)->exists();
             @endphp
-            <form action="{{ route('favorites.toggle', $ad->id) }}" method="POST">
-                @csrf
-                <button type="submit" class="btn-register">
-                    {{ $isFavorite ? 'Удалить из избранного' : 'Добавить в избранное' }}
-                </button>
-            </form>
+            <div class="favorite-action-wrapper">
+                <form action="{{ route('favorites.toggle', $ad->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-register {{ $isFavorite ? 'is-favorite-btn' : '' }}">
+                        {{ $isFavorite ? 'Удалить из избранного' : 'Добавить в избранное' }}
+                    </button>
+                </form>
+            </div>
         @endauth
 
         <div class="ad-show-wrapper">
