@@ -602,7 +602,7 @@ td img { border-radius: 6px; object-fit: cover; }
 }
 
 .ad-show-images { flex: 1; min-width: 350px; }
-.ad-show-info { flex: 1; min-width: 350px; }
+.ad-show-info { flex: 1; min-width: 350px; overflow-wrap: break-word; }
 
 .main-photo {
     width: 100%;
@@ -714,6 +714,12 @@ td img { border-radius: 6px; object-fit: cover; }
     border-radius: 6px;
     object-fit: cover;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.moderation-info {
+    margin-top: 20px;
+    word-wrap: break-word; /* Переносит длинные слова на новую строку */
+    overflow-wrap: break-word; /* Более современный аналог */
 }
 
 .moderation-info h2 {

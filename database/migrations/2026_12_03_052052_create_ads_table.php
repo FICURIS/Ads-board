@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('status_id')->constrained('statuses');
             $table->string('title');
             $table->text('description');
-            $table->decimal('price');
+            $table->decimal('price', 12, 2)->nullable();
             $table->string('address');
             $table->timestamps();
         });
